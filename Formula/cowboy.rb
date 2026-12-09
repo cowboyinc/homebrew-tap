@@ -3,9 +3,9 @@ class Cowboy < Formula
   homepage "https://github.com/cowboyinc/cowboy-cli"
   # Each platform's certified archive holds cowboy, cowboy-dev-runner and lasso.
   # macOS is Apple Silicon only; Intel Macs are not supported.
-  url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.55/cowboy-darwin-arm64.tar.xz"
-  version "0.0.55"
-  sha256 "1671fbc311824da8b980afdd4555298de30e87a23ba5084e7ebc911277b765df"
+  url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.56/cowboy-darwin-arm64.tar.xz"
+  version "0.0.56"
+  sha256 "db738fb6eeef3deff39b8aaae96337df496a7b74b9fe97aaec35890ea1da7db3"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
@@ -14,18 +14,29 @@ class Cowboy < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.55/cowboy-linux-arm64.tar.xz"
-      sha256 "cd3af9ed1521bb3bb3e4e4fc455cff3a9942d122bc3d8612b43ad01240c7da8d"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.56/cowboy-linux-arm64.tar.xz"
+      sha256 "253c36f07ef26a6f42f6ccf928e0ab41737677c5ad4fb114226010ca0328e101"
     end
     on_intel do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.55/cowboy-linux-x64.tar.xz"
-      sha256 "6a50e864aa01125bdc367161679b94b5c56101f65bd35414a004abe149802989"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.56/cowboy-linux-x64.tar.xz"
+      sha256 "e2a2e11632e641da3485d261973b24df044ed39ed2161352eeda14de1b4b6cb4"
     end
   end
 
   def install
     bin.install "cowboy", "cowboy-dev-runner", "lasso"
     generate_completions_from_executable(bin/"cowboy", "completions")
+  end
+
+  def caveats
+    on_linux do
+      <<~EOS
+        Local simulation (`cowboy run`, `cowboy test`) confines actors in user
+        namespaces. Ubuntu 23.10 and later withhold them from programs without an
+        AppArmor profile; there, `cowboy run` prints the one command that grants
+        them to cowboy-dev-runner only.
+      EOS
+    end
   end
 
   test do
