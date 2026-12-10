@@ -3,9 +3,9 @@ class Cowboy < Formula
   homepage "https://github.com/cowboyinc/cowboy-cli"
   # Each platform's certified archive holds cowboy, cowboy-dev-runner and lasso.
   # macOS is Apple Silicon only; Intel Macs are not supported.
-  url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.57/cowboy-darwin-arm64.tar.xz"
-  version "0.0.57"
-  sha256 "aaf2e5f61c667582a60dfb5369ece99f89e7cc540d97b4a3d2ff1cfc7bdb98a9"
+  url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.58/cowboy-darwin-arm64.tar.xz"
+  version "0.0.58"
+  sha256 "a3d99e3ffb48924fe0dea499c37e8062996b926e30563e7953a7950861a58471"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
@@ -14,12 +14,12 @@ class Cowboy < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.57/cowboy-linux-arm64.tar.xz"
-      sha256 "91e8b460ba6d12b0a3228b29ffc69afaae42cfa8f4abf2c897ebde94903b9259"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.58/cowboy-linux-arm64.tar.xz"
+      sha256 "57681216ab226460a20a8f9bea612f0830a7cf27e65a1272e6fe7b5fab68fdaa"
     end
     on_intel do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.57/cowboy-linux-x64.tar.xz"
-      sha256 "4bbb478dcc4b8292c094a55f92a3ecfe07ca17cfd3c06a42f6fda0f4634625d9"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/v0.0.58/cowboy-linux-x64.tar.xz"
+      sha256 "25cb1a50da37969b7088b3cdae9f941ac858ce1c3ad1ec6d0f98edefeb104448"
     end
   end
 
