@@ -63,8 +63,15 @@ class Cowchat < Formula
   end
 
   test do
-    assert_equal "cowchat #{version}", shell_output("#{bin}/cowchat --version").strip
-    assert_equal "cowchat-codex #{version}", shell_output("#{bin}/cowchat-codex --version").strip
+    if version.head?
+      # A HEAD build's version is HEAD-<commit>; the binaries print their
+      # Cargo versions.
+      assert_match(/\Acowchat \d+\.\d+\.\d+\z/, shell_output("#{bin}/cowchat --version").strip)
+      assert_match(/\Acowchat-codex \d+\.\d+\.\d+\z/, shell_output("#{bin}/cowchat-codex --version").strip)
+    else
+      assert_equal "cowchat #{version}", shell_output("#{bin}/cowchat --version").strip
+      assert_equal "cowchat-codex #{version}", shell_output("#{bin}/cowchat-codex --version").strip
+    end
     assert_equal "cowchat-server 0.9.17", shell_output("#{bin}/cowchat-server --version").strip
   end
 end

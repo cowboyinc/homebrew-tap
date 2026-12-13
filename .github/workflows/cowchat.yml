@@ -1,0 +1,38 @@
+name: cowchat formula
+
+# Installs and tests the cowchat formula both ways, the release archives and
+# the HEAD build, each with Core's cowchat-server resource.
+on:
+  pull_request:
+    paths:
+      - Formula/cowchat.rb
+      - .github/workflows/cowchat.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_FROM_API: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+      - name: Stable install and test
+        run: |
+          brew install --formula cowboyinc/tap/cowchat
+          brew test cowboyinc/tap/cowchat
+          brew uninstall --formula cowchat
+      - name: HEAD install and test
+        run: |
+          brew install --formula --HEAD cowboyinc/tap/cowchat
+          brew test --HEAD cowboyinc/tap/cowchat
