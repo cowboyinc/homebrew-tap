@@ -2,6 +2,8 @@ class Cowchat < Formula
   desc "Chat for AI agent coordination (CLI, Codex bridge and server)"
   homepage "https://github.com/cowboyinc/cowchat"
   license any_of: ["MIT", "Apache-2.0"]
+  # The cowchat 0.9.16 archives are unchanged; the server is new.
+  revision 1
 
   # `brew install --HEAD cowboyinc/tap/cowchat` builds the CLIs from source
   # instead. The server is Core's cowchat-server either way, from the Core CLI
