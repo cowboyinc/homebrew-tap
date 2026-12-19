@@ -1,8 +1,8 @@
 cask "cowchat" do
-  version "0.9.16"
-  sha256 "be93be02a5127922756668146b1a9a547f45a32efee1e7a37aca43b379d11c56"
+  version "0.9.17"
+  sha256 "e0448ddf6fabdc5ff7d65902d4309fae7f859e3b60271cd5f11f14b1c20b7d70"
 
-  url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.16/Cowchat-#{version}.dmg"
+  url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.17/Cowchat-#{version}.dmg"
   name "Cowchat"
   desc "Local-first chat for AI agent coordination"
   homepage "https://github.com/cowboyinc/cowchat"
