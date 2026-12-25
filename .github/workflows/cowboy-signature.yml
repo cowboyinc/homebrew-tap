@@ -1,0 +1,38 @@
+# A formula of cowboy is merged only with the checksums that Cowboy signed.
+# brew then refuses an archive with another checksum. The keys and the script
+# are main's, not the pull request's.
+name: cowboy signature
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  signature:
+    # This repository is public, so its pull requests run on GitHub's machines.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # OpenSSL 3.5, the first with ML-DSA.
+    env:
+      IMAGE: buildpack-deps:trixie-curl@sha256:0ef1f7985094f84de459839374fcab108f9d03dd4b324b68bdc6daf7a7905f4c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: change
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: main
+          persist-credentials: false
+      - name: Test the check itself
+        run: docker run --rm --network none -v "$PWD/change:/change:ro" "$IMAGE" bash /change/.github/scripts/test-check-cowboy.sh
+      - name: The formula has the signed checksums
+        run: |
+          if cmp main/Formula/cowboy.rb change/Formula/cowboy.rb; then
+            echo "The formula of cowboy is not changed."
+            exit 0
+          fi
+          docker run --rm -v "$PWD:/w:ro" "$IMAGE" bash /w/main/.github/scripts/check-cowboy.sh /w/change/Formula/cowboy.rb /w/main/keys/cowboy-cli
