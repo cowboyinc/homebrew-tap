@@ -11,23 +11,23 @@ class Cowchat < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.17/cowchat-v0.9.17-aarch64-apple-darwin.tar.gz"
-      sha256 "41d4871f51cbd88faf416600071e06154915cfc348d256a98d1d04c29317999e"
+      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.19/cowchat-v0.9.19-aarch64-apple-darwin.tar.gz"
+      sha256 "f7d56806d40a37519d4d48a40a479d8bd2619579081d69fca7357eceadb4fe97"
     end
     on_intel do
-      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.17/cowchat-v0.9.17-x86_64-apple-darwin.tar.gz"
-      sha256 "3a3d5d7a20614c25ad5f6d5038b848c989c2b554578eeff2092b8f97823e8583"
+      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.19/cowchat-v0.9.19-x86_64-apple-darwin.tar.gz"
+      sha256 "8624600f198507e3a0c7dfa417b01d1a6eec32b00cc79a61534fa927d881f3bb"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.17/cowchat-v0.9.17-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "04be57cd474dbc96823e9a1d620d677fbb46cea4f9eb846cdf111a4637f7c6d9"
+      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.19/cowchat-v0.9.19-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "99842f3aa97b0010bd7e06f443bbb15426b74fc67d67fec8849e558a086b7d04"
     end
     on_intel do
-      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.17/cowchat-v0.9.17-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "60d0031310ad148459783af416c2df0434d28ed434689be802af9b199f2cd8b2"
+      url "https://github.com/cowboyinc/cowchat/releases/download/v0.9.19/cowchat-v0.9.19-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2e83d6556ee8873b8d19b9dad51a9d65c5d3f05bb7bb37796954ce0baf27ef17"
     end
   end
 
