@@ -1,9 +1,9 @@
 class Cowboy < Formula
   desc "Deploy and run agents on Cowboy"
   homepage "https://github.com/cowboyinc/cowboy-cli"
-  url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.7/cowboy-0.1.7-aarch64-apple-darwin.tar.gz"
-  version "0.1.7"
-  sha256 "fbe1e9e213d06a73cde31795da1a112b2cd4eca405007d922f9492e6e5805fe2"
+  url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.8/cowboy-0.1.8-aarch64-apple-darwin.tar.gz"
+  version "0.1.8"
+  sha256 "0d7fb10bcfc6289e79f99861f0c69a0b2c36e4e96baca5cb8771157f7ead8017"
 
   on_macos do
     depends_on arch: :arm64
@@ -11,12 +11,12 @@ class Cowboy < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.7/cowboy-0.1.7-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "1a6c9bca412a4041fbaf5f8ab746e9cbc7bf2371a2172cfe7b7831efa44cd9e4"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.8/cowboy-0.1.8-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "0401330065e53c8f1b27665751267f1a63a862265f14006baa072eb0b1a01a8e"
     end
     on_intel do
-      url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.7/cowboy-0.1.7-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "71b0a90eb0a14407517a76af1943a428427d79f52829b6e151eddafa7df6f351"
+      url "https://github.com/cowboyinc/cowboy-cli/releases/download/cli-v0.1.8/cowboy-0.1.8-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "6c284126b90eb1f79ac201468f79d12786b856c6b873a8b59553e028956f5081"
     end
   end
 
